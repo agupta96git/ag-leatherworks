@@ -184,6 +184,7 @@ footer{margin:clamp(72px,9vw,110px) var(--pad) 0;padding:30px 0 24px;border-top:
 .cards .card .kind{margin-bottom:16px}
 .cards .card .btn{margin-top:auto}
 .card .ph{aspect-ratio:1/1}
+#designer[hidden]{display:none}
 .card .ph.land{position:relative;display:block;width:100%;aspect-ratio:1/1;border:0;padding:0;cursor:zoom-in;background:#14110e}
 .card .ph.land .count{position:absolute;right:12px;bottom:12px;background:rgba(20,17,14,.74);color:#f2eee5;padding:7px 11px;border-radius:6px;line-height:1.2}
 .slide.land .ph{background:#0f0d0b;display:flex;align-items:center}
@@ -344,28 +345,28 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
       <div class="kind label">Long wallet · zip and snap</div>
       <a class="btn btn-line" href="#commission" data-simple="clutch">Request this piece →</a>
     </article>
-    <a class="card" href="#designer" data-piece="slider">
-      <div class="ph"><img src="assets/img/slider-17.jpg" width="1200" height="1600" alt="The Slider in white with a tan band" loading="lazy"></div>
+    <article class="card" id="p-slider">
+      <button type="button" class="ph land" data-open="slider" aria-label="View photos of The Slider"><img src="assets/img/slider-17.jpg" width="1200" height="1600" alt="The Slider in white with a tan band" loading="lazy"><span class="count label">2 photos</span></button>
       <div class="card-head"><span class="name">The Slider</span><span class="price">$59</span></div>
       <div class="kind label">Cardholder</div>
-      <span class="btn btn-line">Design yours →</span>
-    </a>
-    <a class="card" href="#designer" data-piece="standard">
-      <div class="ph"><img src="assets/img/standard-9.jpg" width="1200" height="1600" alt="The Standard in olive-brown leather with a tan lip" loading="lazy"></div>
+      <a class="btn btn-line" href="#designer" data-piece="slider">Design yours →</a>
+    </article>
+    <article class="card" id="p-standard">
+      <button type="button" class="ph land" data-open="standard" aria-label="View photos of The Standard"><img src="assets/img/standard-9.jpg" width="1200" height="1600" alt="The Standard in olive-brown leather with a tan lip" loading="lazy"><span class="count label">2 photos</span></button>
       <div class="card-head"><span class="name">The Standard</span><span class="price">$99</span></div>
       <div class="kind label">Cardholder · two pocket styles</div>
-      <span class="btn btn-line">Design yours →</span>
-    </a>
-    <a class="card" href="#designer" data-piece="flapper">
-      <div class="ph"><img src="assets/img/flapper-10.jpg" width="1200" height="1600" alt="The Flapper in green leather with a tobacco accent" loading="lazy"></div>
+      <a class="btn btn-line" href="#designer" data-piece="standard">Design yours →</a>
+    </article>
+    <article class="card" id="p-flapper">
+      <button type="button" class="ph land" data-open="flapper" aria-label="View photos of The Flapper"><img src="assets/img/flapper-10.jpg" width="1200" height="1600" alt="The Flapper in green leather with a tobacco accent" loading="lazy"><span class="count label">2 photos</span></button>
       <div class="card-head"><span class="name">The Flapper</span><span class="price">$169</span></div>
       <div class="kind label">Snap wallet</div>
-      <span class="btn btn-line">Design yours →</span>
-    </a>
+      <a class="btn btn-line" href="#designer" data-piece="flapper">Design yours →</a>
+    </article>
   </div>
 </section>
 
-<section class="sec" id="designer" aria-labelledby="dz-l">
+<section class="sec" id="designer" hidden aria-labelledby="dz-l">
   <span class="label" id="dz-l">Design yours</span>
   <h2 class="h2" id="dzTitle">Design your Slider</h2>
   <div class="dz-tabs" id="dzTabs" role="group" aria-label="Choose a piece"></div>
@@ -694,7 +695,7 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
   };
   var ORDER=['slider','standard','flapper'];
   var SIMPLE={"traveller":{"name":"The Traveller","price":129,"spec":"Leather and thread chosen with you by email"},"folio":{"name":"The Folio","price":129,"spec":"Leather and thread chosen with you by email"},"ledge":{"name":"The Ledge","price":49,"spec":"Leather and thread chosen with you by email"},"bifold":{"name":"The Bifold","price":99,"spec":"Leather and thread chosen with you by email"},"clutch":{"name":"The Clutch","price":250,"spec":"Leather and thread chosen with you by email"}};
-  var GALLERY={"traveller":{"name":"The Traveller","imgs":["assets/img/new/traveller-2.jpg","assets/img/new/traveller-1.jpg","assets/img/new/traveller-4.jpg","assets/img/new/traveller-3.jpg"]},"folio":{"name":"The Folio","imgs":["assets/img/new/folio-9.jpg","assets/img/new/folio-12.jpg","assets/img/new/folio-11.jpg","assets/img/new/folio-10.jpg"]},"ledge":{"name":"The Ledge","imgs":["assets/img/new/ledge-28.jpg","assets/img/new/ledge-23.jpg","assets/img/new/ledge-26.jpg","assets/img/new/ledge-24.jpg","assets/img/new/ledge-25.jpg","assets/img/new/ledge-22.jpg","assets/img/new/ledge-27.jpg","assets/img/new/ledge-29.jpg","assets/img/new/ledge-20.jpg","assets/img/new/ledge-18.jpg","assets/img/new/ledge-21.jpg","assets/img/new/ledge-19.jpg"]},"bifold":{"name":"The Bifold","imgs":["assets/img/new/bifold-5.jpg","assets/img/new/bifold-7.jpg","assets/img/new/bifold-6.jpg","assets/img/new/bifold-8.jpg"]},"clutch":{"name":"The Clutch","imgs":["assets/img/new/clutch-14.jpg","assets/img/new/clutch-13.jpg","assets/img/new/clutch-17.jpg","assets/img/new/clutch-16.jpg","assets/img/new/clutch-15.jpg"]}};
+  var GALLERY={"slider":{"name":"The Slider","imgs":["assets/img/slider-17.jpg","assets/img/slider-19.jpg"]},"standard":{"name":"The Standard","imgs":["assets/img/standard-9.jpg","assets/img/standard-16.jpg"]},"flapper":{"name":"The Flapper","imgs":["assets/img/flapper-10.jpg","assets/img/flapper-21.jpg"]},"traveller":{"name":"The Traveller","imgs":["assets/img/new/traveller-2.jpg","assets/img/new/traveller-1.jpg","assets/img/new/traveller-4.jpg","assets/img/new/traveller-3.jpg"]},"folio":{"name":"The Folio","imgs":["assets/img/new/folio-9.jpg","assets/img/new/folio-12.jpg","assets/img/new/folio-11.jpg","assets/img/new/folio-10.jpg"]},"ledge":{"name":"The Ledge","imgs":["assets/img/new/ledge-28.jpg","assets/img/new/ledge-23.jpg","assets/img/new/ledge-26.jpg","assets/img/new/ledge-24.jpg","assets/img/new/ledge-25.jpg","assets/img/new/ledge-22.jpg","assets/img/new/ledge-27.jpg","assets/img/new/ledge-29.jpg","assets/img/new/ledge-20.jpg","assets/img/new/ledge-18.jpg","assets/img/new/ledge-21.jpg","assets/img/new/ledge-19.jpg"]},"bifold":{"name":"The Bifold","imgs":["assets/img/new/bifold-5.jpg","assets/img/new/bifold-7.jpg","assets/img/new/bifold-6.jpg","assets/img/new/bifold-8.jpg"]},"clutch":{"name":"The Clutch","imgs":["assets/img/new/clutch-14.jpg","assets/img/new/clutch-13.jpg","assets/img/new/clutch-17.jpg","assets/img/new/clutch-16.jpg","assets/img/new/clutch-15.jpg"]}};
   var req=null;
   var d=JSON.parse(JSON.stringify(DESIGN0));
   var $=function(id){return document.getElementById(id);};
@@ -763,7 +764,9 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
     updateSummary();
   }
   function renderAll(){ req=null; mountSvg(); paint(); renderControls(); }
+  function openDesigner(){ var dz=$('designer'); if(dz.hidden){ dz.hidden=false; builtFor=null; renderAll(); } }
   function setPiece(k,scroll){
+    openDesigner();
     var keep={T:d.T,H:d.H}; d.piece=k; d.active=PIECES[k].first; d.T=keep.T; d.H=keep.H; builtFor=null; renderAll();
     if(scroll) $('designer').scrollIntoView({behavior:reduce?'auto':'smooth'});
   }
@@ -772,6 +775,11 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
   [].forEach.call(document.querySelectorAll('[data-piece]'),function(a){
     a.addEventListener('click',function(e){ e.preventDefault(); setPiece(a.getAttribute('data-piece'),true); });
   });
+
+  [].forEach.call(document.querySelectorAll('a[href="#designer"]:not([data-piece])'),function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); openDesigner(); $('designer').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
+  });
+  if(location.hash==='#designer') openDesigner();
 
   /* ---------- New pieces: request + photo viewer ---------- */
   [].forEach.call(document.querySelectorAll('[data-simple]'),function(a){
