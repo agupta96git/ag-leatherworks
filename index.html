@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Handmade Leather Wallets &amp; Cardholders in Arlington, VA · AG Leatherworks</title>
-<meta name="description" content="Handmade, made-to-order leather wallets and cardholders from Arlington, VA. Full-grain, vegetable-tanned leather. Design your own Slider, Standard, Flapper or Tray. Free Arlington pickup.">
+<meta name="description" content="Handmade, made-to-order leather wallets and cardholders from Arlington, VA. Full-grain, vegetable-tanned leather. Design your own Slider, Standard or Flapper. Free Arlington pickup.">
 <meta name="theme-color" content="#f2eee5">
 <link rel="canonical" href="https://ag-leatherworks.com/">
 <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
@@ -179,11 +179,12 @@ footer{margin:clamp(72px,9vw,110px) var(--pad) 0;padding:30px 0 24px;border-top:
 
 
 /* new pieces: landscape cards, photo viewer */
-.cards.wide{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.cards.wide .card{display:flex;flex-direction:column}
-.cards.wide .card .kind{margin-bottom:16px}
-.cards.wide .card .btn{margin-top:auto}
-.card .ph.land{position:relative;display:block;width:100%;aspect-ratio:3/2;border:0;padding:0;cursor:zoom-in;background:#14110e}
+.cards{grid-template-columns:repeat(4,1fr)}
+.cards .card{display:flex;flex-direction:column}
+.cards .card .kind{margin-bottom:16px}
+.cards .card .btn{margin-top:auto}
+.card .ph{aspect-ratio:1/1}
+.card .ph.land{position:relative;display:block;width:100%;aspect-ratio:1/1;border:0;padding:0;cursor:zoom-in;background:#14110e}
 .card .ph.land .count{position:absolute;right:12px;bottom:12px;background:rgba(20,17,14,.74);color:#f2eee5;padding:7px 11px;border-radius:6px;line-height:1.2}
 .slide.land .ph{background:#0f0d0b;display:flex;align-items:center}
 .slide.land img{position:static;inset:auto;height:auto;aspect-ratio:3/2;width:125%;max-width:none;margin-left:-12.5%;object-fit:cover;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%)}
@@ -197,6 +198,9 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
 #lb button{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f2eee5;background:transparent;border:1px solid rgba(242,238,229,.6);border-radius:var(--radius);padding:12px 18px;cursor:pointer}
 #lb button:hover{background:#f2eee5;color:#2b2a26}
 
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
 @media (max-width:900px){
   .nav{display:none}
   .top-cta{flex:0 0 auto}
@@ -205,6 +209,7 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
   .dz-view{position:static}
 }
 @media (max-width:560px){
+  .cards{grid-template-columns:1fr}
   body{font-size:16px}
   .hide-sm{display:none}
   .brand span{font-size:12px;letter-spacing:.18em}
@@ -226,19 +231,18 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
 </style>
 </head>
 <body>
-<a class="skip" href="#designer">Skip to the designer</a>
+<a class="skip" href="#pieces">Skip to the pieces</a>
 
 <header class="top">
   <a class="brand" href="#top" aria-label="AG Leatherworks, home"><img src="assets/img/logo-192.png" alt="" width="34" height="34"><span>AG Leatherworks</span></a>
   <nav class="nav" aria-label="Primary">
     <a href="#pieces">Pieces</a>
-    <a href="#designer">Design yours</a>
     <a href="#faq">FAQ</a>
     <a href="workbench/">Workbench</a>
     <a href="https://www.etsy.com/shop/TimelessMakerHouse" target="_blank" rel="noopener">Etsy ↗</a>
     <a href="#contact">Contact</a>
   </nav>
-  <div class="top-cta"><a class="btn btn-dark btn-sm" href="#designer">Design yours</a></div>
+  <div class="top-cta"><a class="btn btn-dark btn-sm" href="#commission">Reserve<span class="hide-sm"> yours</span></a></div>
 </header>
 
 <main id="top">
@@ -248,8 +252,8 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
     <h1>Leather goods made to order, one piece at a time.</h1>
     <p class="lede">Pueblo vegetable-tanned Italian leather. You choose the leather and thread; I make it.</p>
     <div class="hero-actions">
-      <a class="btn btn-dark" href="#designer">Design yours</a>
-      <a class="btn btn-line" href="#pieces">See the pieces</a>
+      <a class="btn btn-dark" href="#pieces">See the pieces</a>
+      <a class="btn btn-line" href="#how">How it works</a>
     </div>
   </div>
   <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="Featured pieces">
@@ -300,9 +304,16 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
   </div>
 </section>
 
-<section class="sec" id="new" aria-labelledby="new-l">
-  <span class="label" id="new-l">New pieces</span>
-  <div class="cards wide">
+<dialog id="lb" aria-label="Photos">
+  <div class="lb-in">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-bar"><span class="label" id="lbCap"></span><span class="lb-btns"><button type="button" id="lbPrev" aria-label="Previous photo">←</button><button type="button" id="lbNext" aria-label="Next photo">→</button><button type="button" id="lbClose">Close</button></span></div>
+  </div>
+</dialog>
+
+<section class="sec" id="pieces" aria-labelledby="pieces-l">
+  <span class="label" id="pieces-l">The pieces</span>
+  <div class="cards">
     <article class="card" id="p-traveller">
       <button type="button" class="ph land" data-open="traveller" aria-label="View photos of The Traveller"><img src="assets/img/new/traveller-2.jpg" width="1600" height="1065" alt="The Traveller passport wallet open, tan leather with blue stitching and a notebook on the right" loading="lazy"><span class="count label">4 photos</span></button>
       <div class="card-head"><span class="name">The Traveller</span><span class="price">$129</span></div>
@@ -333,19 +344,6 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
       <div class="kind label">Long wallet · zip and snap</div>
       <a class="btn btn-line" href="#commission" data-simple="clutch">Request this piece →</a>
     </article>
-  </div>
-</section>
-
-<dialog id="lb" aria-label="Photos">
-  <div class="lb-in">
-    <img id="lbImg" src="" alt="">
-    <div class="lb-bar"><span class="label" id="lbCap"></span><span class="lb-btns"><button type="button" id="lbPrev" aria-label="Previous photo">←</button><button type="button" id="lbNext" aria-label="Next photo">→</button><button type="button" id="lbClose">Close</button></span></div>
-  </div>
-</dialog>
-
-<section class="sec" id="pieces" aria-labelledby="pieces-l">
-  <span class="label" id="pieces-l">The pieces</span>
-  <div class="cards">
     <a class="card" href="#designer" data-piece="slider">
       <div class="ph"><img src="assets/img/slider-17.jpg" width="1200" height="1600" alt="The Slider in white with a tan band" loading="lazy"></div>
       <div class="card-head"><span class="name">The Slider</span><span class="price">$59</span></div>
@@ -362,12 +360,6 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
       <div class="ph"><img src="assets/img/flapper-10.jpg" width="1200" height="1600" alt="The Flapper in green leather with a tobacco accent" loading="lazy"></div>
       <div class="card-head"><span class="name">The Flapper</span><span class="price">$169</span></div>
       <div class="kind label">Snap wallet</div>
-      <span class="btn btn-line">Design yours →</span>
-    </a>
-    <a class="card" href="#designer" data-piece="tray">
-      <div class="ph empty"><span class="label">Photograph to come</span></div>
-      <div class="card-head"><span class="name">The Tray</span><span class="price">$49</span></div>
-      <div class="kind label">Valet tray</div>
       <span class="btn btn-line">Design yours →</span>
     </a>
   </div>
@@ -406,7 +398,7 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
   </div>
 </section>
 
-<section class="sec" aria-labelledby="how-l">
+<section class="sec" id="how" aria-labelledby="how-l">
   <span class="label" id="how-l">How it works</span>
   <div class="steps">
     <div class="step"><div class="badge"><small>Step</small><b>1</b></div><h3>Design it</h3></div>
@@ -700,7 +692,7 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
     flapper:{name:'The Flapper',short:'Flapper',price:169,first:'sA',parts:[{key:'sA',name:'Outside',short:'outside'},{key:'sB',name:'Inside body',short:'inside body'},{key:'sC',name:'Flap accent',short:'flap accent'},{key:'sD',name:'Front + back pockets',short:'front and back pockets'},{key:'sE',name:'Middle pocket',short:'middle pocket'},{key:'H',name:'Snap',short:'snap'},{key:'T',name:'Thread'}]},
     tray:{name:'The Tray',short:'Tray',price:49,first:'tA',parts:[{key:'tA',name:'Tray leather',short:'tray'},{key:'T',name:'Thread'}]}
   };
-  var ORDER=['slider','standard','flapper','tray'];
+  var ORDER=['slider','standard','flapper'];
   var SIMPLE={"traveller":{"name":"The Traveller","price":129,"spec":"Leather and thread chosen with you by email"},"folio":{"name":"The Folio","price":129,"spec":"Leather and thread chosen with you by email"},"ledge":{"name":"The Ledge","price":49,"spec":"Leather and thread chosen with you by email"},"bifold":{"name":"The Bifold","price":99,"spec":"Leather and thread chosen with you by email"},"clutch":{"name":"The Clutch","price":250,"spec":"Leather and thread chosen with you by email"}};
   var GALLERY={"traveller":{"name":"The Traveller","imgs":["assets/img/new/traveller-2.jpg","assets/img/new/traveller-1.jpg","assets/img/new/traveller-4.jpg","assets/img/new/traveller-3.jpg"]},"folio":{"name":"The Folio","imgs":["assets/img/new/folio-9.jpg","assets/img/new/folio-12.jpg","assets/img/new/folio-11.jpg","assets/img/new/folio-10.jpg"]},"ledge":{"name":"The Ledge","imgs":["assets/img/new/ledge-28.jpg","assets/img/new/ledge-23.jpg","assets/img/new/ledge-26.jpg","assets/img/new/ledge-24.jpg","assets/img/new/ledge-25.jpg","assets/img/new/ledge-22.jpg","assets/img/new/ledge-27.jpg","assets/img/new/ledge-29.jpg","assets/img/new/ledge-20.jpg","assets/img/new/ledge-18.jpg","assets/img/new/ledge-21.jpg","assets/img/new/ledge-19.jpg"]},"bifold":{"name":"The Bifold","imgs":["assets/img/new/bifold-5.jpg","assets/img/new/bifold-7.jpg","assets/img/new/bifold-6.jpg","assets/img/new/bifold-8.jpg"]},"clutch":{"name":"The Clutch","imgs":["assets/img/new/clutch-14.jpg","assets/img/new/clutch-13.jpg","assets/img/new/clutch-17.jpg","assets/img/new/clutch-16.jpg","assets/img/new/clutch-15.jpg"]}};
   var req=null;
