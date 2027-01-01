@@ -134,6 +134,15 @@ button{font-family:var(--serif)}
 .badge b{display:block;font-weight:400;font-size:22px;line-height:1.1;color:var(--ink)}
 .step h3{font-size:24px;line-height:1.15;color:var(--ink);letter-spacing:-.01em}
 
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin-top:26px}
+.rev{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:32px;background:#faf7f0;border:1px solid var(--hair-soft);border-radius:var(--radius)}
+.rev blockquote{margin:0;font-size:20px;line-height:1.55;color:var(--ink)}
+.rev figcaption{display:flex;flex-direction:column;gap:6px;font-size:16px}
+.rev .stars{color:#8a5a33;letter-spacing:.2em}
+.rev .who{color:var(--ink)}
+.rev-links{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:28px}
+
 /* commission form */
 .comm{max-width:900px;margin-top:26px}
 .mine{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:20px 22px;border:1px solid var(--ink);border-radius:var(--radius)}
@@ -407,6 +416,26 @@ dialog#lb::backdrop{background:rgba(18,16,12,.9)}
     <div class="step"><div class="badge"><small>Step</small><b>3</b></div><h3>I make it</h3></div>
     <div class="step"><div class="badge"><small>Step</small><b>4</b></div><h3>Pick up or ship</h3></div>
   </div>
+</section>
+
+<section class="sec" id="reviews" aria-labelledby="rev-l">
+  <span class="label" id="rev-l">Reviews</span>
+  <h2 class="h2">Carried every day.</h2>
+  <div class="revs">
+    <figure class="rev">
+      <blockquote>“I've had it for nearly a year at this point and it is aging beautifully.”</blockquote>
+      <figcaption><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="who">Gus I.</span><span>The Standard · Google review</span></figcaption>
+    </figure>
+    <figure class="rev">
+      <blockquote>“The personal care and expertise cannot be matched. I will cherish this piece for a long time.”</blockquote>
+      <figcaption><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="who">Gail B.</span><span>Wallet · Google review</span></figcaption>
+    </figure>
+    <figure class="rev">
+      <blockquote>“The trays give our keys, wallet, and loose change a proper home, and make our everyday clutter look intentional.”</blockquote>
+      <figcaption><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="who">Peter K.</span><span>Valet trays · Google review</span></figcaption>
+    </figure>
+  </div>
+  <p class="rev-links"><a class="link" href="https://www.google.com/search?q=AG+Leatherworks+Arlington+VA#lrd=0x88c1d2b5067660d7:0xd84335796a96536e,1,,,," target="_blank" rel="noopener">Read the full reviews on Google ↗</a><a class="link" href="https://www.google.com/search?q=AG+Leatherworks+Arlington+VA#lrd=0x88c1d2b5067660d7:0xd84335796a96536e,3,,,," target="_blank" rel="noopener">Own a piece? Leave a review ↗</a></p>
 </section>
 
 <section class="sec" id="commission" aria-labelledby="comm-l">
